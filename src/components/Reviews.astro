@@ -1,0 +1,155 @@
+---
+const reviews = [
+  {
+    name: "Siti Rahmawati",
+    role: "Ibu Rumah Tangga",
+    content: "Langganan banget di Kieza Laundry! Cucian selalu wangi, rapi, dan yang paling penting tepat waktu. Layanan antar jemputnya sangat membantu.",
+    initial: "S",
+    color: "bg-blue-100 text-blue-700"
+  },
+  {
+    name: "Budi Santoso",
+    role: "Mahasiswa", 
+    content: "Harga bersahabat banget buat kantong mahasiswa. Pengerjaan cepat, pagi taruh sore udah bisa diambil. Recommended buat anak kos!",
+    initial: "B", 
+    color: "bg-cyan-100 text-cyan-800"
+  },
+  {
+    name: "Dewi Lestari",
+    role: "Karyawan Swasta",
+    content: "Suka banget sama wanginya yang tahan lama. Baju kerja jadi awet licinnya. Packingnya juga rapi banget, aman sampai rumah.",
+    initial: "D",
+    color: "bg-indigo-100 text-indigo-700"
+  },
+  {
+    name: "Rizky Pratama",
+    role: "Pengusaha", 
+    content: "Sudah gonta-ganti tempat laundry, akhirnya cocok di sini. Kualitasnya premium tapi harganya masuk akal. Sukses terus Kieza!",
+    initial: "R", 
+    color: "bg-violet-100 text-violet-700"
+  },
+  {
+    name: "Amanda Putri",
+    role: "Designer",
+    content: "Paling suka sama layanan fast response-nya. Hasil cucian juga bersih banget, noda membandel hilang semua. Top markotop!",
+    initial: "A",
+    color: "bg-sky-100 text-sky-700"
+  }
+];
+
+import 'swiper/css';
+import 'swiper/css/pagination';
+---
+
+<section id="reviews" class="py-24 bg-sky-50/50 overflow-hidden relative">
+  <!-- Minimalist Background Decoration (Optional) -->
+  <div class="absolute top-0 right-0 w-96 h-96 bg-blue-100 rounded-full blur-[100px] -z-10 opacity-60"></div>
+
+  <div class="container max-w-6xl mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <h2 class="font-outfit text-3xl md:text-4xl font-bold text-slate-900 mb-6">
+        Apa Kata <span class="text-slate-900 underline decoration-blue-300 decoration-2 underline-offset-4">Pelanggan?</span>
+      </h2>
+      <p class="text-slate-600 text-base leading-relaxed">
+        Kepuasan pelanggan adalah prioritas utama kami. Berikut pengalaman mereka menggunakan jasa Kieza Laundry.
+      </p>
+    </div>
+
+    <!-- Swiper Container -->
+    <div class="swiper reviews-swiper reveal delay-200">
+      <div class="swiper-wrapper py-10">
+        {reviews.map((review) => (
+          <div class="swiper-slide h-auto">
+            <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-lg transition-all duration-300 h-full flex flex-col justify-between group">
+              
+              <div>
+                <div class="flex items-center gap-4 mb-6">
+                  <div class={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg ${review.color} transform group-hover:scale-110 transition-transform duration-300`}>
+                    {review.initial}
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-base text-slate-900 font-outfit">{review.name}</h3>
+                    <p class="text-xs text-slate-500 font-medium">{review.role}</p>
+                  </div>
+                  
+                  <!-- Quote Icon -->
+                  <div class="ml-auto text-slate-200 group-hover:text-slate-300 transition-colors">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" class="transform rotate-180"><path d="M14.017 21L14.017 18C14.017 16.0547 15.192 15.1187 15.935 14.533C16.6667 13.9113 17 13.3527 17 12C17 12 17 12.016 11.238 12.016L11.238 2L19.998 2L19.998 12.016C19.998 12.032 19.998 12.048 19.998 12.064C19.998 17.522 17.158 21 14.017 21ZM5.00299 21L5.00299 18C5.00299 16.0547 6.17499 15.1187 6.91799 14.533C7.65899 13.9113 7.99099 13.3527 7.99099 12C7.99099 12 7.99099 12.016 2.22899 12.016L2.22899 2L10.999 2L10.999 12.016C10.999 12.032 10.999 12.048 10.999 12.064C10.999 17.522 7.15699 21 5.00299 21Z"></path></svg>
+                  </div>
+                </div>
+
+                <div class="flex gap-1 mb-4">
+                  {[1, 2, 3, 4, 5].map(() => (
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-yellow-400 fill-current" viewBox="0 0 24 24">
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                  ))}
+                </div>
+
+                <p class="text-slate-600 text-sm leading-relaxed italic relative z-10">
+                  "{review.content}"
+                </p>
+              </div>
+
+            </div>
+          </div>
+        ))}
+      </div>
+      
+      <!-- Pagination -->
+      <div class="swiper-pagination bottom-0!"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import Swiper from 'swiper';
+  import { Pagination, Autoplay } from 'swiper/modules';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    new Swiper('.reviews-swiper', {
+      modules: [Pagination, Autoplay],
+      slidesPerView: 1,
+      spaceBetween: 30,
+      loop: true,
+      autoplay: {
+        delay: 5000,
+        disableOnInteraction: false,
+      },
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+        dynamicBullets: true,
+      },
+      breakpoints: {
+        640: {
+          slidesPerView: 2,
+        },
+        1024: {
+          slidesPerView: 3,
+        },
+      },
+    });
+  });
+</script>
+
+<style>
+  /* Custom Swiper Styles */
+  .swiper-wrapper {
+    height: auto; 
+  }
+  .swiper-slide {
+    height: auto;
+  }
+  :global(.swiper-pagination-bullet) {
+    background: #cbd5e1;
+    opacity: 1;
+    width: 10px;
+    height: 10px;
+  }
+  :global(.swiper-pagination-bullet-active) {
+    background: #2563eb; /* blue-600 */
+    width: 24px;
+    border-radius: 999px;
+  }
+</style>

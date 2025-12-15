@@ -1,0 +1,137 @@
+---
+import { Image } from "astro:assets";
+import trustImage from "../assets/muslim_staff_laundry.png";
+---
+
+<section id="trust" class="py-20 bg-slate-50 relative">
+  <div class="container max-w-5xl mx-auto px-6">
+    <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+      <!-- Left Content -->
+      <div class="lg:w-1/2 reveal">
+        <h2 class="font-outfit text-3xl font-bold text-slate-900 mb-6">
+          Mengapa Pelanggan <span
+            class="text-slate-900 underline decoration-blue-300 decoration-2 underline-offset-4"
+            >Mempercayai Kami</span
+          >
+        </h2>
+        <p class="text-slate-600 text-base mb-8 leading-relaxed">
+          Di Kieza Laundry, kami percaya pakaian bersih mencerminkan pikiran
+          yang jernih. Dengan pengalaman bertahun-tahun, kami membangun reputasi
+          sebagai layanan yang andal, terjangkau, dan berorientasi pada detail.
+        </p>
+
+        <ul class="space-y-3 mb-10">
+          <li class="flex items-center gap-3">
+            <div
+              class="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 shrink-0"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                ><polyline points="20 6 9 17 4 12"></polyline></svg
+              >
+            </div>
+            <span class="text-slate-700 text-sm font-medium"
+              >Paket Terjangkau untuk Semua</span
+            >
+          </li>
+          <li class="flex items-center gap-3">
+            <div
+              class="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 shrink-0"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                ><polyline points="20 6 9 17 4 12"></polyline></svg
+              >
+            </div>
+            <span class="text-slate-700 text-sm font-medium"
+              >Jaminan Kepuasan 100%</span
+            >
+          </li>
+          <li class="flex items-center gap-3">
+            <div
+              class="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 shrink-0"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                ><polyline points="20 6 9 17 4 12"></polyline></svg
+              >
+            </div>
+            <span class="text-slate-700 text-sm font-medium"
+              >Layanan Cepat & Ramah</span
+            >
+          </li>
+        </ul>
+
+        <div class="flex flex-col sm:flex-row items-center gap-6">
+          <a
+            href="https://wa.me/6281234567890"
+            class="px-8 py-3 bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white text-sm font-bold rounded-full transition-all shadow-lg hover:shadow-xl hover:shadow-blue-500/30 w-full sm:w-auto text-center"
+          >
+            Dapatkan Penawaran
+          </a>
+
+          <div class="flex items-center gap-3">
+            <div class="flex -space-x-3">
+              <div
+                class="w-10 h-10 rounded-full bg-slate-200 border-2 border-white"
+              >
+              </div>
+              <div
+                class="w-10 h-10 rounded-full bg-slate-300 border-2 border-white"
+              >
+              </div>
+              <div
+                class="w-10 h-10 rounded-full bg-slate-400 border-2 border-white"
+              >
+              </div>
+            </div>
+            <div>
+              <p class="text-slate-900 font-bold text-sm">Gabung 500+</p>
+              <p class="text-slate-500 text-xs">Pelanggan Puas</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Image -->
+      <div class="lg:w-1/2 reveal delay-200">
+        <div
+          class="rounded-4xl overflow-hidden shadow-xl border-4 border-white transform lg:rotate-2 hover:rotate-0 transition-transform duration-500"
+        >
+          <Image
+            src={trustImage}
+            alt="Customer trust"
+            class="w-full h-[500px] object-cover filter transition-all duration-700"
+            width={600}
+            height={800}
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

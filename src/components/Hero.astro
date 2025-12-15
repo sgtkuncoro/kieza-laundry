@@ -1,0 +1,82 @@
+---
+import { Image } from "astro:assets";
+import heroImage from "../assets/hero.png";
+---
+
+<section class="relative pt-40 pb-20 overflow-hidden">
+  <div class="container max-w-5xl mx-auto px-6 relative z-10 text-center">
+    <!-- Badge -->
+    <div
+      class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-200 shadow-sm mb-6 animate-fade-in-up"
+    >
+      <span class="text-blue-600 text-xs font-medium italic"
+        >Layanan Laundry Premium</span
+      >
+    </div>
+
+    <!-- Title -->
+    <h1
+      class="font-outfit text-4xl lg:text-6xl font-bold text-slate-900 leading-[1.1] mb-6 max-w-4xl mx-auto animate-fade-in-up delay-100"
+    >
+      Bukan Sekedar Mencuci, <br class="hidden md:block" />
+      <span
+        class="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-violet-600"
+        >Kami Merawat.</span
+      >
+    </h1>
+
+    <!-- Description -->
+    <p
+      class="text-base text-slate-600 mb-8 leading-relaxed max-w-xl mx-auto animate-fade-in-up delay-200"
+    >
+      Dari pakaian sehari-hari hingga bahan halus, kami memberikan layanan
+      laundry profesional yang menjaga pakaian Anda tetap segar, cerah, dan
+      tahan lama.
+    </p>
+
+    <!-- CTA -->
+    <div class="flex justify-center mb-16 animate-fade-in-up delay-300">
+      <a
+        href="https://wa.me/6285727741070"
+        target="_blank"
+        class="px-10 py-5 bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white font-bold text-lg rounded-full transition-all shadow-xl hover:shadow-2xl hover:shadow-blue-500/30 hover:-translate-y-1 flex items-center justify-center gap-3 group"
+      >
+        <span>Pesan Antar Jemput</span>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="group-hover:translate-x-1 transition-transform"
+          ><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg
+        >
+      </a>
+    </div>
+
+    <!-- Centered Wide Image -->
+    <div
+      class="relative w-full max-w-5xl mx-auto rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white animate-fade-in-up delay-500"
+    >
+      <Image
+        src={heroImage}
+        alt="Professional laundry team working"
+        class="w-full h-[400px] lg:h-[500px] object-cover"
+        width={1200}
+        height={600}
+        loading="eager"
+        fetchpriority="high"
+      />
+
+      <!-- Gradient Overlay (Optional for text readability if needed over image) -->
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-slate-900/10 to-transparent pointer-events-none"
+      >
+      </div>
+    </div>
+  </div>
+</section>

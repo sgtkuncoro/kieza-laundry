@@ -1,0 +1,129 @@
+---
+import { Menu, X } from "lucide-astro";
+---
+
+<nav class="fixed w-full z-50 top-6 transition-all duration-300">
+  <div class="container max-w-5xl mx-auto px-6 relative">
+    <div
+      class="flex justify-between items-center bg-white/90 backdrop-blur-md rounded-full shadow-lg border border-white/50 px-6 py-4 relative z-20"
+    >
+      <a
+        href="/"
+        class="text-2xl font-outfit font-bold text-slate-900 tracking-tight flex items-center gap-2"
+      >
+        <!-- Logo Icon -->
+        <div
+          class="w-8 h-8 rounded-lg bg-slate-900 flex items-center justify-center text-white"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            ><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path></svg
+          >
+        </div>
+        <span>Kieza<span class="text-slate-600">Laundry</span></span>
+      </a>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex items-center gap-8">
+        <a
+          href="#"
+          class="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors"
+          >Beranda</a
+        >
+        <a
+          href="#trust"
+          class="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors"
+          >Tentang Kami</a
+        >
+        <a
+          href="#services"
+          class="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors"
+          >Layanan</a
+        >
+        <a
+          href="#reviews"
+          class="text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors"
+          >Ulasan</a
+        >
+
+        <a
+          href="https://wa.me/6281234567890"
+          class="px-5 py-2 bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-700 hover:to-violet-700 text-white text-xs font-bold rounded-full transition-all shadow-md hover:shadow-lg hover:shadow-blue-500/30"
+        >
+          Pesan Laundry Sekarang
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobile-menu-btn"
+        class="md:hidden text-slate-600 hover:text-blue-600 transition-colors"
+      >
+        <Menu id="menu-icon" class="w-6 h-6" />
+        <X id="close-icon" class="w-6 h-6 hidden" />
+      </button>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div
+      id="mobile-menu"
+      class="hidden absolute top-full left-6 right-6 mt-2 bg-white rounded-2xl shadow-xl border border-slate-100 p-6 flex flex-col gap-4 origin-top transition-all duration-300 z-10"
+    >
+      <a
+        href="#"
+        class="text-slate-600 font-semibold hover:text-blue-600 py-2 border-b border-slate-50"
+        >Beranda</a
+      >
+      <a
+        href="#trust"
+        class="text-slate-600 font-semibold hover:text-blue-600 py-2 border-b border-slate-50"
+        >Tentang Kami</a
+      >
+      <a
+        href="#services"
+        class="text-slate-600 font-semibold hover:text-blue-600 py-2 border-b border-slate-50"
+        >Layanan</a
+      >
+      <a
+        href="#reviews"
+        class="text-slate-600 font-semibold hover:text-blue-600 py-2 border-b border-slate-50"
+        >Ulasan</a
+      >
+      <a href="https://wa.me/6281234567890" class="text-blue-600 font-bold py-2"
+        >Pesan Laundry Sekarang</a
+      >
+    </div>
+  </div>
+</nav>
+
+<script>
+  const menuBtn = document.getElementById("mobile-menu-btn");
+  const mobileMenu = document.getElementById("mobile-menu");
+  const menuIcon = document.getElementById("menu-icon");
+  const closeIcon = document.getElementById("close-icon");
+
+  if (menuBtn && mobileMenu && menuIcon && closeIcon) {
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+      menuIcon.classList.toggle("hidden");
+      closeIcon.classList.toggle("hidden");
+    });
+
+    // Close menu when clicking a link
+    mobileMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+        menuIcon.classList.remove("hidden");
+        closeIcon.classList.add("hidden");
+      });
+    });
+  }
+</script>

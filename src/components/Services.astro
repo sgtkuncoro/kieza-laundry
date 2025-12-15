@@ -1,0 +1,74 @@
+---
+import { Truck, Clock, Sparkles, Tag, Shield } from 'lucide-astro';
+
+  const services = [
+    {
+      Icon: Truck,
+      title: "Antar Jemput Gratis",
+      description:
+        "Layanan antar jemput gratis untuk kenyamanan maksimal Anda. Kami datang ke tempat Anda.",
+    },
+    {
+      Icon: Clock,
+      title: "Cepat & Tepat Waktu",
+      description:
+        "Pemrosesan cepat dengan waktu penyelesaian terjamin. Kami menghargai waktu Anda.",
+    },
+    {
+      Icon: Sparkles,
+      title: "Rapi & Wangi",
+      description:
+        "Pakaian disetrika dengan sempurna dan diberi wewangian premium yang tahan lama.",
+    },
+    {
+      Icon: Tag,
+      title: "Harga Terbaik",
+      description:
+        "Layanan berkualitas premium dengan harga yang sangat kompetitif dan transparan.",
+    },
+    {
+      Icon: Shield,
+      title: "Garansi Perawatan",
+      description:
+        "Kami bertanggung jawab dan memberikan jaminan jika terjadi kerusakan pada pakaian Anda.",
+    },
+  ];
+---
+
+<section id="services" class="py-24 bg-slate-50 overflow-hidden">
+  <div class="container max-w-5xl mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto mb-20 reveal">
+      <h2 class="font-outfit text-3xl md:text-4xl font-bold text-slate-900 mb-6">
+        Layanan <span class="text-slate-900 underline decoration-blue-300 decoration-2 underline-offset-4">Kami</span>
+      </h2>
+      <p class="text-slate-600 text-base leading-relaxed">
+        Kami tidak hanya mencuci pakaian; kami merawatnya. Rasakan perbedaannya dengan standar premium kami.
+      </p>
+    </div>
+
+    <div class="flex flex-col gap-16 lg:gap-24">
+      {services.map((service, index) => (
+        <div class={`flex flex-col md:flex-row items-center gap-8 lg:gap-12 reveal delay-100 ${index % 2 === 1 ? 'md:flex-row-reverse' : ''}`}>
+          
+          <!-- Flat Icon Block (Colorful) -->
+          <div class="flex-1 flex justify-center md:justify-end">
+             <div class="w-32 h-32 lg:w-40 lg:h-40 rounded-3xl bg-white border border-blue-100 flex items-center justify-center transform transition-all duration-500 hover:scale-105 hover:rotate-3 shadow-sm hover:shadow-xl hover:shadow-blue-200/50 group">
+                <div class="text-blue-500 transition-colors group-hover:text-blue-600">
+                   <service.Icon size={64} stroke-width={1.5} />
+                </div>
+             </div>
+          </div>
+
+          <!-- Content -->
+          <div class="flex-1 text-center md:text-left">
+            <h3 class="font-outfit text-2xl font-bold text-slate-900 mb-4">{service.title}</h3>
+            <p class="text-slate-600 text-sm leading-relaxed max-w-md mx-auto md:mx-0">
+               {service.description}
+            </p>
+          </div>
+
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
